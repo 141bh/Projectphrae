@@ -1,0 +1,1467 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>แอ่วแพร่ — เสน่ห์ล้านนาและสถาปัตยกรรมไม้สัก</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@300;400;500;600;700&family=Prompt:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f9f5ef;
+      --surface: #ffffff;
+      --surface-alt: #f2ebe1;
+      --text: #2c241d;
+      --text-muted: #6e6054;
+      --primary: #8c5a3c;       /* สีไม้สัก */
+      --primary-dark: #6b422a;
+      --accent: #2e5d4b;        /* สีเขียวล้านนา */
+      --accent-dark: #214537;
+      --indigo: #2c4a6e;        /* สีครามหม้อห้อม */
+      --border: #e3d7c7;
+      --danger: #b9382c;
+      --radius: 14px;
+      --shadow: 0 8px 24px rgba(44, 36, 29, 0.08);
+      --shadow-sm: 0 2px 10px rgba(44, 36, 29, 0.05);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Noto Sans Thai', 'Prompt', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      min-height: 100vh;
+    }
+
+    h1, h2, h3, h4, .brand {
+      font-family: 'Prompt', 'Noto Sans Thai', sans-serif;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    /* ==================== LOGIN SCREEN ==================== */
+    .login-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background:
+        linear-gradient(135deg, rgba(44, 36, 29, 0.72), rgba(46, 93, 75, 0.75)),
+        url('https://images.unsplash.com/photo-1528181304800-259b08848526?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+    }
+
+    .login-screen.hidden {
+      display: none;
+    }
+
+    .login-card {
+      width: 100%;
+      max-width: 440px;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-radius: 20px;
+      padding: 36px 32px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.28);
+      border: 1px solid rgba(255, 255, 255, 0.6);
+      animation: fadeUp 0.45s ease;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .login-badge {
+      display: inline-block;
+      background: #eaf3ef;
+      color: var(--accent);
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    .login-title {
+      font-size: 1.75rem;
+      color: var(--primary-dark);
+      margin-bottom: 6px;
+      line-height: 1.25;
+    }
+
+    .login-subtitle {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-bottom: 24px;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-group label {
+      display: block;
+      font-weight: 600;
+      font-size: 0.9rem;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.95rem;
+      background: #fff;
+      color: var(--text);
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(46, 93, 75, 0.14);
+    }
+
+    .login-error {
+      color: var(--danger);
+      font-size: 0.85rem;
+      margin-bottom: 12px;
+      display: none;
+    }
+
+    /* ==================== BUTTONS ==================== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 18px;
+      border-radius: 10px;
+      border: none;
+      font-weight: 600;
+      font-size: 0.92rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+    }
+    .btn-primary:hover { background: var(--accent-dark); }
+
+    .btn-teak {
+      background: var(--primary);
+      color: #fff;
+    }
+    .btn-teak:hover { background: var(--primary-dark); }
+
+    .btn-outline {
+      background: transparent;
+      border: 1.5px solid var(--border);
+      color: var(--text);
+    }
+    .btn-outline:hover {
+      background: var(--surface-alt);
+      border-color: var(--primary);
+    }
+
+    .btn-danger {
+      background: #fbeae8;
+      color: var(--danger);
+    }
+    .btn-danger:hover {
+      background: var(--danger);
+      color: #fff;
+    }
+
+    .btn-sm {
+      padding: 6px 12px;
+      font-size: 0.82rem;
+      border-radius: 8px;
+    }
+
+    .btn-block {
+      width: 100%;
+      padding: 12px 18px;
+      font-size: 1rem;
+    }
+
+    /* ==================== APP LAYOUT ==================== */
+    .app-shell.hidden {
+      display: none;
+    }
+
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .nav-btn {
+      background: transparent;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .nav-btn:hover {
+      background: var(--surface-alt);
+      color: var(--text);
+    }
+
+    .nav-btn.active {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .user-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--surface-alt);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 28px 20px 60px;
+    }
+
+    .page-section {
+      display: none;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .page-section.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    /* ==================== HERO ==================== */
+    .hero {
+      position: relative;
+      border-radius: 22px;
+      overflow: hidden;
+      min-height: 410px;
+      display: flex;
+      align-items: flex-end;
+      box-shadow: var(--shadow);
+      margin-bottom: 36px;
+    }
+
+    .hero img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .hero-overlay {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      padding: 40px 36px;
+      background: linear-gradient(to top, rgba(28, 20, 14, 0.88), rgba(28, 20, 14, 0.25), transparent);
+      color: #fff;
+    }
+
+    .hero-overlay h1 {
+      font-size: clamp(1.8rem, 4vw, 2.7rem);
+      line-height: 1.2;
+      margin-bottom: 10px;
+    }
+
+    .hero-overlay p {
+      max-width: 640px;
+      font-size: 1.02rem;
+      opacity: 0.94;
+      margin-bottom: 20px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .change-img-btn {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      z-index: 10;
+      background: rgba(255, 255, 255, 0.94);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.16);
+      transition: all 0.2s;
+    }
+
+    .change-img-btn:hover {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    /* ==================== SECTION HEADERS & GRIDS ==================== */
+    .section-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+
+    .section-header h2 {
+      font-size: 1.55rem;
+      color: var(--primary-dark);
+    }
+
+    .section-header p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin-bottom: 36px;
+    }
+
+    .stat-card {
+      background: var(--surface);
+      padding: 20px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .stat-card .label {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .stat-card .value {
+      font-family: 'Prompt', sans-serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-top: 4px;
+    }
+
+    .places-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 22px;
+    }
+
+    .place-card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .place-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow);
+    }
+
+    .card-img-wrap {
+      position: relative;
+      height: 200px;
+      overflow: hidden;
+      background: var(--surface-alt);
+    }
+
+    .card-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      cursor: pointer;
+    }
+
+    .category-badge {
+      position: absolute;
+      bottom: 10px;
+      left: 10px;
+      background: rgba(44, 36, 29, 0.82);
+      color: #fff;
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .card-body {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .card-meta {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .card-title {
+      font-size: 1.15rem;
+      color: var(--text);
+      margin-bottom: 8px;
+      cursor: pointer;
+    }
+
+    .card-title:hover {
+      color: var(--primary);
+    }
+
+    .card-desc {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+      flex: 1;
+    }
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 12px;
+      border-top: 1px solid var(--surface-alt);
+    }
+
+    .price-tag {
+      font-weight: 700;
+      color: var(--primary-dark);
+      font-size: 0.9rem;
+    }
+
+    /* ==================== FILTERS ==================== */
+    .filter-bar {
+      background: var(--surface);
+      padding: 18px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    @media (max-width: 768px) {
+      .filter-bar {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* ==================== DETAIL PAGE ==================== */
+    .detail-layout {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 28px;
+      background: var(--surface);
+      padding: 24px;
+      border-radius: 18px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    @media (max-width: 900px) {
+      .detail-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .detail-main-img {
+      position: relative;
+      border-radius: 14px;
+      overflow: hidden;
+      height: 360px;
+      background: var(--surface-alt);
+    }
+
+    .detail-main-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .gallery-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .gallery-thumb {
+      position: relative;
+      height: 92px;
+      border-radius: 10px;
+      overflow: hidden;
+      cursor: pointer;
+      border: 2px solid transparent;
+    }
+
+    .gallery-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .gallery-thumb:hover {
+      border-color: var(--primary);
+    }
+
+    .detail-info h2 {
+      font-size: 1.8rem;
+      color: var(--primary-dark);
+      margin: 10px 0 8px;
+    }
+
+    .info-list {
+      margin: 18px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .info-item {
+      background: var(--surface-alt);
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 0.92rem;
+    }
+
+    /* ==================== ITINERARY PAGE ==================== */
+    .itinerary-summary {
+      background: var(--surface);
+      padding: 20px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .timeline-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      display: grid;
+      grid-template-columns: 110px 120px 1fr auto;
+      gap: 16px;
+      align-items: center;
+      box-shadow: var(--shadow-sm);
+    }
+
+    @media (max-width: 768px) {
+      .timeline-item {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .time-slot {
+      background: #eaf3ef;
+      color: var(--accent);
+      font-weight: 700;
+      text-align: center;
+      padding: 8px 10px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+    }
+
+    .timeline-thumb {
+      width: 100%;
+      height: 82px;
+      object-fit: cover;
+      border-radius: 10px;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 50px 20px;
+      background: var(--surface);
+      border-radius: var(--radius);
+      border: 1px dashed var(--border);
+      color: var(--text-muted);
+    }
+
+    /* ==================== MODAL (CHANGE IMAGE) ==================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      background: rgba(28, 20, 14, 0.65);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 520px;
+      background: var(--surface);
+      border-radius: 18px;
+      padding: 24px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.3);
+      max-height: 92vh;
+      overflow-y: auto;
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .url-box {
+      background: #edf6f2;
+      border: 1.5px solid #9cc7b6;
+      padding: 14px;
+      border-radius: 12px;
+      margin-bottom: 16px;
+    }
+
+    .url-input-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .preview-box {
+      width: 100%;
+      height: 200px;
+      border-radius: 12px;
+      overflow: hidden;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .preview-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .divider {
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin: 14px 0;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      padding: 24px 20px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    @media print {
+      .navbar, .change-img-btn, .no-print, footer {
+        display: none !important;
+      }
+      body {
+        background: #fff;
+      }
+      .container {
+        padding: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== LOGIN SCREEN (หน้าแรกเข้าสู่ระบบ) ==================== -->
+  <div id="loginScreen" class="login-screen">
+    <div class="login-card">
+      <span class="login-badge">จังหวัดแพร่ • เมืองล้านนา</span>
+      <h1 class="login-title">เข้าสู่ระบบ แอ่วแพร่</h1>
+      <p class="login-subtitle">กรอกชื่อและอีเมลของคุณเพื่อเข้าสู่เว็บไซต์แนะนำที่เที่ยว ที่กิน และที่พักในจังหวัดแพร่</p>
+
+      <form id="loginForm" onsubmit="handleLogin(event)">
+        <div class="form-group">
+          <label for="loginName">ชื่อผู้ใช้งาน</label>
+          <input type="text" id="loginName" class="form-control" placeholder="เช่น สุพิชญา" required />
+        </div>
+        <div class="form-group">
+          <label for="loginEmail">อีเมล</label>
+          <input type="email" id="loginEmail" class="form-control" placeholder="example@email.com" required />
+        </div>
+        <p id="loginError" class="login-error"></p>
+        <button type="submit" class="btn btn-primary btn-block">เข้าสู่ระบบ</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MAIN APP ==================== -->
+  <div id="appShell" class="app-shell hidden">
+    <header class="navbar">
+      <div class="nav-inner">
+        <div class="brand" onclick="navigate('home')">
+          <span>แอ่วแพร่</span>
+        </div>
+
+        <nav class="nav-links">
+          <button class="nav-btn active" data-page="home" onclick="navigate('home')">หน้าแรก</button>
+          <button class="nav-btn" data-page="places" onclick="navigate('places')">รวมสถานที่</button>
+          <button class="nav-btn" data-page="detail" onclick="navigate('detail')">รายละเอียดสถานที่</button>
+          <button class="nav-btn" data-page="plan" onclick="navigate('plan')">แผนเที่ยว 1 วัน (<span id="planCount">0</span>)</button>
+        </nav>
+
+        <div class="nav-right">
+          <span class="user-chip" id="userDisplay">ผู้ใช้งาน</span>
+          <button class="btn btn-outline btn-sm" onclick="resetAllImages()">รีเซ็ตรูปทั้งหมด</button>
+          <button class="btn btn-danger btn-sm" onclick="handleLogout()">ออกจากระบบ</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <!-- PAGE 1: HOME -->
+      <section id="page-home" class="page-section active">
+        <div class="hero">
+          <img id="heroImage" src="" alt="จังหวัดแพร่" />
+          <button class="change-img-btn" onclick="openImageModal('hero', 'hero')">เปลี่ยนรูป</button>
+          <div class="hero-overlay">
+            <h1>แอ่วแพร่ — เสน่ห์ล้านนาและสถาปัตยกรรมไม้สัก</h1>
+            <p>รวมพิกัดที่เที่ยว ที่กิน และที่พักยอดนิยมในจังหวัดแพร่ พร้อมระบบจัดแผนเที่ยว 1 วันและเปลี่ยนรูปภาพได้ด้วยตัวเอง</p>
+            <div class="hero-actions">
+              <button class="btn btn-primary" onclick="navigate('places')">สำรวจสถานที่ทั้งหมด</button>
+              <button class="btn btn-teak" onclick="navigate('plan')">ดูแผนเที่ยว 1 วัน</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="label">สถานที่แนะนำทั้งหมด</div>
+            <div class="value" id="statTotalPlaces">6 แห่ง</div>
+          </div>
+          <div class="stat-card">
+            <div class="label">หมวดหมู่ที่ครอบคลุม</div>
+            <div class="value">ที่เที่ยว • ที่กิน • ที่พัก</div>
+          </div>
+          <div class="stat-card">
+            <div class="label">รายการในแผนเที่ยวของคุณ</div>
+            <div class="value" id="statPlanCount">0 แห่ง</div>
+          </div>
+        </div>
+
+        <div class="section-header">
+          <div>
+            <h2>สถานที่แนะนำไฮไลต์</h2>
+            <p>คัดสรรจุดเช็กอินห้ามพลาดในจังหวัดแพร่</p>
+          </div>
+          <button class="btn btn-outline btn-sm" onclick="navigate('places')">ดูทั้งหมด →</button>
+        </div>
+
+        <div id="featuredGrid" class="places-grid"></div>
+      </section>
+
+      <!-- PAGE 2: PLACES LIST -->
+      <section id="page-places" class="page-section">
+        <div class="section-header">
+          <div>
+            <h2>รวมสถานที่จังหวัดแพร่</h2>
+            <p>ค้นหาและกรองตามหมวดหมู่หรืออำเภอที่ต้องการ</p>
+          </div>
+        </div>
+
+        <div class="filter-bar">
+          <input type="text" id="searchInput" class="form-control" placeholder="ค้นหาชื่อสถานที่ เช่น พระธาตุช่อแฮ, ขนมจีน, กาแฟ..." oninput="renderPlaces()" />
+          <select id="categoryFilter" class="form-control" onchange="renderPlaces()">
+            <option value="all">ทุกหมวดหมู่</option>
+            <option value="ที่เที่ยว">ที่เที่ยว</option>
+            <option value="ที่กิน">ที่กิน</option>
+            <option value="ที่พัก">ที่พัก</option>
+          </select>
+          <select id="districtFilter" class="form-control" onchange="renderPlaces()">
+            <option value="all">ทุกอำเภอ</option>
+            <option value="เมืองแพร่">เมืองแพร่</option>
+            <option value="สูงเม่น">สูงเม่น</option>
+            <option value="ร้องกวาง">ร้องกวาง</option>
+          </select>
+        </div>
+
+        <div id="placesGrid" class="places-grid"></div>
+      </section>
+
+      <!-- PAGE 3: DETAIL -->
+      <section id="page-detail" class="page-section">
+        <div class="section-header no-print">
+          <button class="btn btn-outline btn-sm" onclick="navigate('places')">← กลับไปหน้ารวมสถานที่</button>
+        </div>
+        <div id="detailContent"></div>
+      </section>
+
+      <!-- PAGE 4: 1-DAY ITINERARY -->
+      <section id="page-plan" class="page-section">
+        <div class="section-header">
+          <div>
+            <h2>แผนเที่ยว 1 วันในจังหวัดแพร่</h2>
+            <p>จัดลำดับสถานที่ที่คุณเลือก พร้อมสรุปงบประมาณโดยประมาณ</p>
+          </div>
+          <div class="no-print" style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn btn-primary btn-sm" onclick="window.print()">พิมพ์แผนเที่ยว</button>
+            <button class="btn btn-danger btn-sm" onclick="clearPlan()">ล้างแผนทั้งหมด</button>
+          </div>
+        </div>
+
+        <div class="itinerary-summary">
+          <div>
+            <div style="font-size:0.85rem; color:var(--text-muted);">จำนวนสถานที่ในแผน</div>
+            <strong id="summaryCount" style="font-size:1.3rem;">0 แห่ง</strong>
+          </div>
+          <div>
+            <div style="font-size:0.85rem; color:var(--text-muted);">งบประมาณโดยประมาณ</div>
+            <strong id="summaryBudget" style="font-size:1.3rem; color:var(--accent);">0 บาท</strong>
+          </div>
+        </div>
+
+        <div id="planList" class="timeline"></div>
+      </section>
+    </main>
+
+    <footer>
+      <p>แอ่วแพร่ — เว็บไซต์แนะนำที่เที่ยว ที่กิน และที่พักจังหวัดแพร่ (Static HTML)</p>
+      <div style="margin-top:10px;">
+        <button class="btn btn-outline btn-sm" onclick="resetAllImages()">รีเซ็ตรูปทั้งหมดเป็นค่าเริ่มต้น</button>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ==================== MODAL: CHANGE IMAGE ==================== -->
+  <div id="imageModal" class="modal-backdrop">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="modalTitle">เปลี่ยนรูปภาพ</h3>
+        <button class="btn btn-outline btn-sm" onclick="closeImageModal()">ปิด</button>
+      </div>
+
+      <div class="url-box">
+        <label for="imageUrlInput" style="font-weight:700; color:var(--accent-dark); font-size:0.92rem;">
+          วางลิงก์ URL รูปภาพ (https://...)
+        </label>
+        <div class="url-input-row">
+          <input type="text" id="imageUrlInput" class="form-control" placeholder="https://example.com/photo.jpg" />
+          <button type="button" class="btn btn-primary btn-sm" onclick="previewFromUrl()">แสดงตัวอย่าง</button>
+        </div>
+      </div>
+
+      <div class="divider">— หรืออัปโหลดรูปจากเครื่องของคุณ —</div>
+
+      <div class="form-group">
+        <input type="file" id="imageFileInput" class="form-control" accept="image/*" onchange="handleFileUpload(event)" />
+        <small style="color:var(--text-muted); display:block; margin-top:4px;">ระบบจะย่อขนาดรูปภาพอัตโนมัติเพื่อประหยัดพื้นที่จัดเก็บในเบราว์เซอร์</small>
+      </div>
+
+      <div class="preview-box">
+        <img id="modalPreview" src="" alt="ตัวอย่างรูปภาพ" />
+      </div>
+
+      <div style="display:flex; gap:8px; justify-content:flex-end; flex-wrap:wrap;">
+        <button type="button" class="btn btn-outline btn-sm" onclick="resetCurrentImage()">ใช้รูปเริ่มต้น</button>
+        <button type="button" class="btn btn-primary" onclick="saveCurrentImage()">บันทึกรูปภาพ</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const DEFAULT_HERO = 'https://images.unsplash.com/photo-1528181304800-259b08848526?auto=format&fit=crop&w=1400&q=80';
+
+    const placesData = [
+      {
+        id: 'cho-hae',
+        name: 'วัดพระธาตุช่อแฮ พระอารามหลวง',
+        category: 'ที่เที่ยว',
+        district: 'เมืองแพร่',
+        price: 0,
+        priceText: 'เข้าชมฟรี',
+        hours: '06:00 - 18:00 น.',
+        shortDesc: 'พระธาตุประจำปีขาลและปูชนียสถานคู่บ้านคู่เมืองแพร่ องค์เจดีย์ทรงเชียงแสนหุ้มทองจังโกสีทองอร่าม',
+        fullDesc: 'วัดพระธาตุช่อแฮ พระอารามหลวง เป็นวัดศักดิ์สิทธิ์คู่บ้านคู่เมืองจังหวัดแพร่ ตั้งอยู่บนเนินเขาเล็กๆ บรรยากาศเงียบสงบและร่มรื่น เหมาะแก่การมาสักการะขอพรและชมสถาปัตยกรรมล้านนาอันงดงาม',
+        address: 'ต.ช่อแฮ อ.เมืองแพร่ จ.แพร่',
+        image: 'https://images.unsplash.com/photo-1563492065599-3520f775eeed?auto=format&fit=crop&w=900&q=80',
+        gallery: [
+          'https://images.unsplash.com/photo-1563492065599-3520f775eeed?auto=format&fit=crop&w=900&q=80',
+          'https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?auto=format&fit=crop&w=900&q=80',
+          'https://images.unsplash.com/photo-1508009603885-50cf7c579365?auto=format&fit=crop&w=900&q=80'
+        ]
+      },
+      {
+        id: 'ban-wong-buri',
+        name: 'คุ้มวงศ์บุรี (บ้านสีชมพู)',
+        category: 'ที่เที่ยว',
+        district: 'เมืองแพร่',
+        price: 30,
+        priceText: '30 บาท/ท่าน',
+        hours: '09:00 - 17:00 น.',
+        shortDesc: 'คุ้มไม้สักโบราณสีชมพูอายุกว่า 100 ปี โดดเด่นด้วยลวดลายไม้ฉลุขนมปังขิงสุดประณีต',
+        fullDesc: 'คุ้มวงศ์บุรีเป็นเรือนไม้สักทรงปั้นหยาสีชมพูอ่อน ผสมผสานศิลปะล้านนากับตะวันตก ภายในจัดแสดงข้าวของเครื่องใช้โบราณและประวัติศาสตร์เมืองแพร่ในอดีต',
+        address: 'ถ.คำลือ ต.ในเวียง อ.เมืองแพร่ จ.แพร่',
+        image: 'https://images.unsplash.com/photo-1590523741831-ab7e8b8f9c7f?auto=format&fit=crop&w=900&q=80',
+        gallery: [
+          'https://images.unsplash.com/photo-1590523741831-ab7e8b8f9c7f?auto=format&fit=crop&w=900&q=80',
+          'https://images.unsplash.com/photo-1519451241324-20b4ea2c4220?auto=format&fit=crop&w=900&q=80',
+          'https://images.unsplash.com/photo-1506665531195-3566af2b4dfa?auto=format&fit=crop&w=900&q=80'
+        ]
+      },
+      {
+        id: 'pae-muang-phi',
+        name: 'วนอุทยานแพะเมืองผี',
+        category: 'ที่เที่ยว',
+        district: 'เมืองแพร่',
+        price: 0,
+        priceText: 'เข้าชมฟรี',
+        hours: '08:00 - 17:00 น.',
+        shortDesc: 'มหัศจรรย์ประติมากรรมธรรมชาติจากหน้าผาและเสาดินที่เกิดจากการกัดเซาะของน้ำและลม',
+        fullDesc: 'แพะเมืองผีเป็นแหล่งท่องเที่ยวทางธรณีวิทยาที่ขึ้นชื่อของจังหวัดแพร่ มีเส้นทางเดินชมเสาดินรูปทรงแปลกตาท่ามกลางป่าแพะที่เงียบสงบ',
+        address: 'ต.น้ำชำ อ.เมืองแพร่ จ.แพร่',
+        image: 'https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=900&q=80',
+        gallery: [
+          'https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=900&q=80',
+          'https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=900&q=80',
+          'https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=900&q=80'
+        ]
+      },
+      {
+        id: 'khanom-jeen-nam-yoi',
+        name: 'ร้านขนมจีนน้ำย้อยเมืองแพร่',
+        category: 'ที่กิน',
+        district: 'เมืองแพร่',
+        price: 80,
+        priceText: 'เฉลี่ย 80 บาท',
+        hours: '08:30 - 16:00 น.',
+        shortDesc: 'ขนมจีนเส้นสดราดน้ำย้อยรสเด็ด กินคู่กับน้ำเงี้ยว ส้มตำ และผักลวกพื้นบ้าน',
+        fullDesc: 'เมนูขึ้นชื่อประจำจังหวัดแพร่ที่ไม่ควรพลาด เส้นขนมจีนบีบสดใหม่ๆ โรยด้วยน้ำพริกน้ำย้อยหอมกระเทียมเจียวและกากหมูกรุบกรอบ',
+        address: 'ถ.เหมืองหิต ต.ในเวียง อ.เมืองแพร่ จ.แพร่',
+        image: 'https://images.unsplash.com/photo-1555126634-323283e090fa?auto=format&fit=crop&w=900&q=80',
+        gallery: [
+          'https://images.unsplash.com/photo-1555126634-323283e090fa?auto=format&fit=crop&w=900&q=80',
+          'https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=900&q=80',
+          'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=900&q=80'
+        ]
+      },
+      {
+        id: 'baan-bua-cafe',
+        name: 'คาเฟ่ไม้สัก & กาแฟดริปสูงเม่น',
+        category: 'ที่กิน',
+        district: 'สูงเม่น',
+        price: 120,
+        priceText: 'เฉลี่ย 120 บาท',
+        hours: '09:00 - 18:00 น.',
+        shortDesc: 'คาเฟ่บรรยากาศเรือนไม้สักอบอุ่น เสิร์ฟกาแฟคั่วสดและเบเกอรี่โฮมเมด',
+        fullDesc: 'พักผ่อนจิบกาแฟหอมกรุ่นในเรือนไม้สักเก่าที่นำมารีโนเวทใหม่ในสไตล์ล้านนาโมเดิร์น มีมุมถ่ายรูปสวยๆ และเมล็ดกาแฟจากดอยในภาคเหนือ',
+        address: 'อ.สูงเม่น จ.แพร่',
+        image: 'https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=900&q=80',
+        gallery: [
+          'https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=900&q=80',
+          'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=900&q=80',
+          'https://images.unsplash.com/photo-1445116572660-236099ec97a0?auto=format&fit=crop&w=900&q=80'
+        ]
+      },
+      {
+        id: 'lanna-teak-resort',
+        name: 'เรือนไม้สัก บูทีค รีสอร์ท',
+        category: 'ที่พัก',
+        district: 'ร้องกวาง',
+        price: 1500,
+        priceText: '1,500 บาท/คืน',
+        hours: 'เช็กอิน 14:00 น.',
+        shortDesc: 'ที่พักสไตล์ล้านนาร่มรื่นท่ามกลางสวนสีเขียว ตกแต่งด้วยงานไม้สักและผ้าหม้อห้อม',
+        fullDesc: 'สัมผัสการพักผ่อนที่เงียบสงบเป็นส่วนตัวในบ้านพักไม้สักตกแต่งด้วยผ้าหม้อห้อมพื้นเมือง พร้อมอาหารเช้าสไตล์พื้นถิ่นและวิวทิวเขา',
+        address: 'อ.ร้องกวาง จ.แพร่',
+        image: 'https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=900&q=80',
+        gallery: [
+          'https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=900&q=80',
+          'https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=900&q=80',
+          'https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?auto=format&fit=crop&w=900&q=80'
+        ]
+      }
+    ];
+
+    const STORAGE_KEYS = {
+      USER: 'phrae_travel_user',
+      IMAGES: 'phrae_travel_images',
+      PLAN: 'phrae_travel_plan'
+    };
+
+    let selectedPlaceId = placesData[0].id;
+    let customImages = JSON.parse(localStorage.getItem(STORAGE_KEYS.IMAGES) || '{}');
+    let planIds = JSON.parse(localStorage.getItem(STORAGE_KEYS.PLAN) || '["cho-hae", "khanom-jeen-nam-yoi"]');
+    let modalTarget = { type: null, id: null, index: 0, tempUrl: '' };
+
+    // ==================== AUTH ====================
+    function checkAuth() {
+      const saved = localStorage.getItem(STORAGE_KEYS.USER);
+      const loginScreen = document.getElementById('loginScreen');
+      const appShell = document.getElementById('appShell');
+
+      if (saved) {
+        const user = JSON.parse(saved);
+        document.getElementById('userDisplay').textContent = `${user.name} (${user.email})`;
+        loginScreen.classList.add('hidden');
+        appShell.classList.remove('hidden');
+        initApp();
+      } else {
+        loginScreen.classList.remove('hidden');
+        appShell.classList.add('hidden');
+      }
+    }
+
+    function handleLogin(event) {
+      event.preventDefault();
+      const name = document.getElementById('loginName').value.trim();
+      const email = document.getElementById('loginEmail').value.trim();
+      const err = document.getElementById('loginError');
+
+      if (!name || !email) {
+        err.textContent = 'กรุณากรอกชื่อผู้ใช้งานและอีเมลให้ครบถ้วน';
+        err.style.display = 'block';
+        return;
+      }
+
+      err.style.display = 'none';
+      localStorage.setItem(STORAGE_KEYS.USER, JSON.stringify({ name, email }));
+      checkAuth();
+    }
+
+    function handleLogout() {
+      localStorage.removeItem(STORAGE_KEYS.USER);
+      document.getElementById('loginName').value = '';
+      document.getElementById('loginEmail').value = '';
+      checkAuth();
+    }
+
+    // ==================== IMAGE HELPERS ====================
+    function getHeroImage() {
+      return customImages['hero'] || DEFAULT_HERO;
+    }
+
+    function getPlaceImage(place) {
+      return customImages[`place_${place.id}`] || place.image;
+    }
+
+    function getGalleryImage(place, idx) {
+      if (idx === 0 && customImages[`place_${place.id}`]) {
+        return customImages[`place_${place.id}`];
+      }
+      return customImages[`gallery_${place.id}_${idx}`] || place.gallery[idx];
+    }
+
+    function openImageModal(type, id, index = 0) {
+      modalTarget = { type, id, index, tempUrl: '' };
+      let currentSrc = DEFAULT_HERO;
+      let title = 'เปลี่ยนรูปภาพ';
+
+      if (type === 'hero') {
+        currentSrc = getHeroImage();
+        title = 'เปลี่ยนรูป Hero หน้าแรก';
+      } else if (type === 'place') {
+        const place = placesData.find(p => p.id === id);
+        currentSrc = getPlaceImage(place);
+        title = `เปลี่ยนรูป: ${place.name}`;
+      } else if (type === 'gallery') {
+        const place = placesData.find(p => p.id === id);
+        currentSrc = getGalleryImage(place, index);
+        title = `เปลี่ยนรูปแกลเลอรีที่ ${index + 1}: ${place.name}`;
+      }
+
+      modalTarget.tempUrl = currentSrc;
+      document.getElementById('modalTitle').textContent = title;
+      document.getElementById('modalPreview').src = currentSrc;
+      document.getElementById('imageUrlInput').value = currentSrc.startsWith('http') ? currentSrc : '';
+      document.getElementById('imageFileInput').value = '';
+      document.getElementById('imageModal').classList.add('open');
+    }
+
+    function closeImageModal() {
+      document.getElementById('imageModal').classList.remove('open');
+    }
+
+    function previewFromUrl() {
+      const url = document.getElementById('imageUrlInput').value.trim();
+      if (!url) {
+        alert('กรุณาวางลิงก์ URL รูปภาพก่อนกดแสดงตัวอย่าง');
+        return;
+      }
+      modalTarget.tempUrl = url;
+      document.getElementById('modalPreview').src = url;
+    }
+
+    function handleFileUpload(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        const img = new Image();
+        img.onload = function () {
+          const canvas = document.createElement('canvas');
+          const maxW = 1000;
+          let width = img.width;
+          let height = img.height;
+
+          if (width > maxW) {
+            height = Math.round((height * maxW) / width);
+            width = maxW;
+          }
+
+          canvas.width = width;
+          canvas.height = height;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, width, height);
+
+          const dataUrl = canvas.toDataURL('image/jpeg', 0.8);
+          modalTarget.tempUrl = dataUrl;
+          document.getElementById('modalPreview').src = dataUrl;
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function saveCurrentImage() {
+      const typedUrl = document.getElementById('imageUrlInput').value.trim();
+      const finalUrl = modalTarget.tempUrl || typedUrl;
+
+      if (!finalUrl) {
+        alert('กรุณาวางลิงก์ URL หรือเลือกไฟล์รูปภาพ');
+        return;
+      }
+
+      if (modalTarget.type === 'hero') {
+        customImages['hero'] = finalUrl;
+      } else if (modalTarget.type === 'place') {
+        customImages[`place_${modalTarget.id}`] = finalUrl;
+      } else if (modalTarget.type === 'gallery') {
+        if (modalTarget.index === 0) {
+          customImages[`place_${modalTarget.id}`] = finalUrl;
+        }
+        customImages[`gallery_${modalTarget.id}_${modalTarget.index}`] = finalUrl;
+      }
+
+      try {
+        localStorage.setItem(STORAGE_KEYS.IMAGES, JSON.stringify(customImages));
+      } catch (err) {
+        alert('พื้นที่เก็บข้อมูลในเบราว์เซอร์เต็ม แนะนำให้ใช้ลิงก์ URL แทนการอัปโหลดรูปขนาดใหญ่');
+        return;
+      }
+
+      closeImageModal();
+      refreshAllViews();
+    }
+
+    function resetCurrentImage() {
+      if (modalTarget.type === 'hero') {
+        delete customImages['hero'];
+      } else if (modalTarget.type === 'place') {
+        delete customImages[`place_${modalTarget.id}`];
+      } else if (modalTarget.type === 'gallery') {
+        if (modalTarget.index === 0) {
+          delete customImages[`place_${modalTarget.id}`];
+        }
+        delete customImages[`gallery_${modalTarget.id}_${modalTarget.index}`];
+      }
+      localStorage.setItem(STORAGE_KEYS.IMAGES, JSON.stringify(customImages));
+      closeImageModal();
+      refreshAllViews();
+    }
+
+    function resetAllImages() {
+      if (confirm('ต้องการรีเซ็ตรูปภาพทั้งหมดกลับเป็นรูปเริ่มต้นใช่หรือไม่?')) {
+        customImages = {};
+        localStorage.removeItem(STORAGE_KEYS.IMAGES);
+        refreshAllViews();
+      }
+    }
+
+    // ==================== NAVIGATION ====================
+    function navigate(pageName, placeId = null) {
+      if (placeId) {
+        selectedPlaceId = placeId;
+      }
+
+      document.querySelectorAll('.page-section').forEach(sec => sec.classList.remove('active'));
+      document.getElementById(`page-${pageName}`).classList.add('active');
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.page === pageName);
+      });
+
+      if (pageName === 'detail') renderDetail();
+      if (pageName === 'plan') renderPlan();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // ==================== RENDERING ====================
+    function createPlaceCardHTML(place) {
+      const inPlan = planIds.includes(place.id);
+      return `
+        <article class="place-card">
+          <div class="card-img-wrap">
+            <img src="${getPlaceImage(place)}" alt="${place.name}" onclick="navigate('detail', '${place.id}')" />
+            <button class="change-img-btn" onclick="event.stopPropagation(); openImageModal('place', '${place.id}')">เปลี่ยนรูป</button>
+            <span class="category-badge">${place.category}</span>
+          </div>
+          <div class="card-body">
+            <div class="card-meta">อ.${place.district} • ${place.hours}</div>
+            <h3 class="card-title" onclick="navigate('detail', '${place.id}')">${place.name}</h3>
+            <p class="card-desc">${place.shortDesc}</p>
+            <div class="card-footer">
+              <span class="price-tag">${place.priceText}</span>
+              <div style="display:flex; gap:6px;">
+                <button class="btn btn-outline btn-sm" onclick="navigate('detail', '${place.id}')">ดูข้อมูล</button>
+                <button class="btn ${inPlan ? 'btn-danger' : 'btn-primary'} btn-sm" onclick="togglePlan('${place.id}')">
+                  ${inPlan ? 'นำออก' : '+ แผน'}
+                </button>
+              </div>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderHome() {
+      document.getElementById('heroImage').src = getHeroImage();
+      document.getElementById('statTotalPlaces').textContent = `${placesData.length} แห่ง`;
+      document.getElementById('statPlanCount').textContent = `${planIds.length} แห่ง`;
+      document.getElementById('featuredGrid').innerHTML = placesData.slice(0, 3).map(createPlaceCardHTML).join('');
+    }
+
+    function renderPlaces() {
+      const q = document.getElementById('searchInput').value.trim().toLowerCase();
+      const cat = document.getElementById('categoryFilter').value;
+      const dist = document.getElementById('districtFilter').value;
+
+      const filtered = placesData.filter(p => {
+        const matchQ = p.name.toLowerCase().includes(q) || p.shortDesc.toLowerCase().includes(q);
+        const matchCat = cat === 'all' || p.category === cat;
+        const matchDist = dist === 'all' || p.district === dist;
+        return matchQ && matchCat && matchDist;
+      });
+
+      const grid = document.getElementById('placesGrid');
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="empty-state" style="grid-column: 1 / -1;">ไม่พบสถานที่ที่ตรงกับเงื่อนไขการค้นหา</div>`;
+        return;
+      }
+      grid.innerHTML = filtered.map(createPlaceCardHTML).join('');
+    }
+
+    function renderDetail() {
+      const place = placesData.find(p => p.id === selectedPlaceId) || placesData[0];
+      const inPlan = planIds.includes(place.id);
+
+      document.getElementById('detailContent').innerHTML = `
+        <div class="detail-layout">
+          <div>
+            <div class="detail-main-img">
+              <img id="detailMainImg" src="${getGalleryImage(place, 0)}" alt="${place.name}" />
+              <button class="change-img-btn" onclick="openImageModal('gallery', '${place.id}', 0)">เปลี่ยนรูปหลัก</button>
+            </div>
+            <div class="gallery-row">
+              ${place.gallery.map((_, idx) => `
+                <div class="gallery-thumb" onclick="document.getElementById('detailMainImg').src='${getGalleryImage(place, idx)}'">
+                  <img src="${getGalleryImage(place, idx)}" alt="รูปที่ ${idx + 1}" />
+                  <button class="change-img-btn" style="padding:2px 6px; font-size:0.68rem; top:4px; right:4px;" onclick="event.stopPropagation(); openImageModal('gallery', '${place.id}', ${idx})">เปลี่ยน</button>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="detail-info">
+            <span class="category-badge" style="position:static;">${place.category}</span>
+            <h2>${place.name}</h2>
+            <p style="color:var(--text-muted);">${place.fullDesc}</p>
+
+            <div class="info-list">
+              <div class="info-item"><strong>ที่ตั้ง:</strong> ${place.address}</div>
+              <div class="info-item"><strong>เวลาเปิด-ปิด:</strong> ${place.hours}</div>
+              <div class="info-item"><strong>ค่าใช้จ่ายโดยประมาณ:</strong> ${place.priceText}</div>
+            </div>
+
+            <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:20px;">
+              <button class="btn ${inPlan ? 'btn-danger' : 'btn-primary'}" onclick="togglePlan('${place.id}')">
+                ${inPlan ? 'นำออกจากแผนเที่ยว 1 วัน' : '+ เพิ่มเข้าแผนเที่ยว 1 วัน'}
+              </button>
+              <button class="btn btn-teak" onclick="navigate('plan')">ไปที่หน้าแผนเที่ยว</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function togglePlan(id) {
+      if (planIds.includes(id)) {
+        planIds = planIds.filter(item => item !== id);
+      } else {
+        planIds.push(id);
+      }
+      localStorage.setItem(STORAGE_KEYS.PLAN, JSON.stringify(planIds));
+      refreshAllViews();
+    }
+
+    function clearPlan() {
+      if (confirm('ต้องการล้างรายการในแผนเที่ยวทั้งหมดใช่หรือไม่?')) {
+        planIds = [];
+        localStorage.setItem(STORAGE_KEYS.PLAN, JSON.stringify(planIds));
+        refreshAllViews();
+      }
+    }
+
+    function renderPlan() {
+      const slots = ['08:30 - 10:00', '10:30 - 12:00', '12:30 - 13:30', '14:00 - 15:30', '16:00 - 17:30', '18:00 เป็นต้นไป'];
+      const selected = planIds.map(id => placesData.find(p => p.id === id)).filter(Boolean);
+      const totalBudget = selected.reduce((sum, p) => sum + p.price, 0);
+
+      document.getElementById('planCount').textContent = selected.length;
+      document.getElementById('summaryCount').textContent = `${selected.length} แห่ง`;
+      document.getElementById('summaryBudget').textContent = `${totalBudget.toLocaleString()} บาท`;
+
+      const list = document.getElementById('planList');
+      if (selected.length === 0) {
+        list.innerHTML = `
+          <div class="empty-state">
+            <p style="margin-bottom:12px;">ยังไม่มีสถานที่ในแผนเที่ยว 1 วันของคุณ</p>
+            <button class="btn btn-primary btn-sm" onclick="navigate('places')">ไปเลือกสถานที่</button>
+          </div>
+        `;
+        return;
+      }
+
+      list.innerHTML = selected.map((place, idx) => `
+        <div class="timeline-item">
+          <div class="time-slot">${slots[idx] || `จุดที่ ${idx + 1}`}</div>
+          <img class="timeline-thumb" src="${getPlaceImage(place)}" alt="${place.name}" />
+          <div>
+            <h3 style="font-size:1.1rem; margin-bottom:4px; cursor:pointer;" onclick="navigate('detail', '${place.id}')">${place.name}</h3>
+            <div style="font-size:0.86rem; color:var(--text-muted);">${place.category} • อ.${place.district} • ${place.priceText}</div>
+          </div>
+          <div class="no-print">
+            <button class="btn btn-danger btn-sm" onclick="togglePlan('${place.id}')">ลบ</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function refreshAllViews() {
+      document.getElementById('planCount').textContent = planIds.length;
+      document.getElementById('statPlanCount').textContent = `${planIds.length} แห่ง`;
+      renderHome();
+      renderPlaces();
+      renderDetail();
+      renderPlan();
+    }
+
+    function initApp() {
+      refreshAllViews();
+    }
+
+    checkAuth();
+  </script>
+</body>
+</html>
